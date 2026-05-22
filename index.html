@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chez Marie-Rose – Guinguette</title>
+<title>Chez Marie-Rose – Guinguette | La Limouzinière</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --principal: #00728B; --accent: #E461A1; --corail: #FF7251;
-  --olive: #8E9A63; --teal-light: #43B9C7; --pink-dark: #C95793;
-  --olive-dark: #2D3318; --cream: #FBF9F3; --dark: #1a1a2e;
-  --pastel-coral: #FFE5DC; --pastel-teal: #D4EEF3;
-  --pastel-pink: #FAE0EF; --pastel-olive: #E8EDDA;
+  --principal:#00728B; --accent:#E461A1; --corail:#FF7251;
+  --olive:#8E9A63; --teal-light:#43B9C7; --pink-dark:#C95793;
+  --olive-dark:#2D3318; --cream:#FBF9F3; --dark:#1a1a2e;
+  --pastel-coral:#FFE5DC; --pastel-teal:#D4EEF3;
+  --pastel-pink:#FAE0EF; --pastel-olive:#E8EDDA;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
@@ -26,8 +26,7 @@ nav ul li a:hover { opacity:1; color:var(--teal-light); }
 
 #hero { position:relative; height:100vh; min-height:650px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--dark); }
 .hero-bg-img { position:absolute; inset:0; background-image:url('hero-section.png'); background-size:cover; background-position:center; z-index:0; }
-.hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg, rgba(0,30,40,0.65) 0%, rgba(0,114,139,0.45) 60%, rgba(0,20,30,0.7) 100%); z-index:1; }
-.hero-deco { display:none; }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg,rgba(0,30,40,0.65) 0%,rgba(0,114,139,0.45) 60%,rgba(0,20,30,0.7) 100%); z-index:1; }
 .hero-content { position:relative; z-index:2; text-align:center; color:white; padding:0 20px; animation:fadeUp 1s ease-out 0.3s both; }
 @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
 .hero-eyebrow { font-size:0.85rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.85); margin-bottom:16px; }
@@ -120,7 +119,7 @@ section { padding:90px 20px; }
 .menu-item-price { font-weight:600; font-size:1rem; color:var(--accent); white-space:nowrap; }
 
 #galerie { padding:0; }
-.galerie-strip { display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:300px 200px; gap:4px; overflow:hidden; }
+.galerie-strip { display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:300px 200px; gap:4px; }
 .galerie-item { overflow:hidden; }
 .galerie-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s,filter 0.5s; filter:brightness(0.92); }
 .galerie-img:hover { transform:scale(1.04); filter:brightness(1); }
@@ -164,12 +163,327 @@ footer a { color:var(--teal-light); text-decoration:none; }
   .galerie-item{grid-column:span 1!important;grid-row:auto!important;height:200px}
   .prog-event{grid-template-columns:60px 1fr}
   section{padding:60px 16px}
+  .presse-card{flex-wrap:wrap}
+  .presse-arrow{display:none}
 }
 </style>
 </head>
 <body>
 
-<!-- ═══ PANNEAU ÉDITEUR ═══ -->
+<!-- NAV -->
+<nav>
+  <img class="nav-logo" src="CMRG-logo-complet-bleu-inverse.png" alt="Chez Marie-Rose">
+  <ul>
+    <li><a href="#avantages">La Guinguette</a></li>
+    <li><a href="#programmation">Programme</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#histoire">Notre histoire</a></li>
+    <li><a href="#lieu">Nous trouver</a></li>
+    <li><a class="nav-cta" href="https://www.instagram.com/chezmarierose_guinguette/" target="_blank">Suivre l'actu →</a></li>
+  </ul>
+</nav>
 
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">📍 Château de la Touche · La Limouzinière</p>
+    <h1 class="hero-title">Chez Marie-Rose</h1>
+    <span class="hero-script">Guinguette</span>
+    <p class="hero-tagline">Sous les guirlandes, entre amis ou en famille — le rendez-vous de l'été en Loire-Atlantique.</p>
+    <div class="hero-badges">
+      <span class="badge">🍷 Vins locaux</span>
+      <span class="badge">🧀 Planches généreuses</span>
+      <span class="badge">🎶 Concerts & events</span>
+      <span class="badge">👨‍👩‍👧 Espace enfants</span>
+    </div>
+    <a href="#programmation" class="hero-btn">Voir la programmation</a>
+  </div>
+  <div class="hero-scroll">↓</div>
+</section>
 
+<!-- AVANTAGES -->
+<section id="avantages">
+  <div class="section-inner">
+    <span class="section-tag">Pourquoi nous</span>
+    <h2 class="section-title">Un endroit qui donne<br>envie de revenir</h2>
+    <p class="section-lead">Une guinguette à taille humaine, pensée pour créer de vrais moments de bonheur.</p>
+    <div class="avantages-grid reveal">
+      <div class="avantage-card"><span class="avantage-icon">🧀</span><div class="avantage-title">Produits locaux & bios</div><p class="avantage-desc">Fromages bios du pays, charcuteries artisanales, vins de producteurs voisins.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">🎶</span><div class="avantage-title">Concerts & animations</div><p class="avantage-desc">Concerts live, karaoké, Just Dance, stand-up… Jamais deux soirées pareilles.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">👨‍👩‍👧</span><div class="avantage-title">Famille & enfants bienvenus</div><p class="avantage-desc">Coin jeux pour les petits, ambiance douce. Un lieu où tout le monde trouve sa place.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">🌅</span><div class="avantage-title">Couchers de soleil magiques</div><p class="avantage-desc">Le cadre du Château de la Touche offre des panoramas à couper le souffle.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">🚗</span><div class="avantage-title">Facile d'accès</div><p class="avantage-desc">Grand parking gratuit, sans réservation obligatoire.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">🤝</span><div class="avantage-title">Accueil chaleureux</div><p class="avantage-desc">Christelle et Hugo sont là, souriants. Ici on est chez soi — chez Marie-Rose.</p></div>
+    </div>
+  </div>
+</section>
 
+<!-- AVIS -->
+<section id="avis">
+  <div class="section-inner">
+    <span class="section-tag">Ils en parlent mieux que nous</span>
+    <h2 class="section-title">Ce que disent<br>nos habitués</h2>
+    <div style="text-align:center;margin-bottom:40px;display:flex;align-items:center;justify-content:center;gap:12px;color:#666;font-size:0.9rem;">
+      <span style="color:var(--corail);font-size:1.3rem;">★★★★★</span>
+      <span><strong>5/5</strong> sur Google · Des dizaines d'avis unanimes</span>
+    </div>
+    <div class="avis-grid">
+      <div class="avis-card reveal"><div class="avis-quote-mark">"</div><div class="avis-stars">★★★★★</div><p class="avis-text">Lillois de passage, on est tombés par hasard sur cette guinguette et c'est un vrai coup de cœur ! Un petit havre de convivialité.</p><div class="avis-author">Visiteur lillois</div><div class="avis-scores"><span class="avis-score">Cuisine 5/5</span><span class="avis-score">Service 5/5</span><span class="avis-score">Ambiance 5/5</span></div></div>
+      <div class="avis-card reveal"><div class="avis-quote-mark">"</div><div class="avis-stars">★★★★★</div><p class="avis-text">Une superbe soirée entre copains, puis en famille ! On y retourne forcément chez Marie-Rose. Les planches sont généreuses.</p><div class="avis-author">Client fidèle</div><div class="avis-scores"><span class="avis-score">Cuisine 5/5</span><span class="avis-score">Service 5/5</span><span class="avis-score">Ambiance 5/5</span></div></div>
+      <div class="avis-card reveal"><div class="avis-quote-mark">"</div><div class="avis-stars">★★★★★</div><p class="avis-text">Un super endroit familial. La planche mixte est excellente. Il y a même un coin pour les enfants. Je recommande +++</p><div class="avis-author">Un père de famille</div></div>
+      <div class="avis-card reveal"><div class="avis-quote-mark">"</div><div class="avis-stars">★★★★★</div><p class="avis-text">De passage et superbe expérience ! Accueil, service et produits de qualité. Jeux pour les enfants dans un cadre agréable.</p><div class="avis-author">De passage en Loire-Atlantique</div><div class="avis-scores"><span class="avis-score">Cuisine 5/5</span><span class="avis-score">Service 5/5</span><span class="avis-score">Ambiance 5/5</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTOIRE -->
+<section id="histoire">
+  <div class="section-inner">
+    <div class="histoire-layout">
+      <div class="histoire-img-wrap reveal">
+        <img src="photo christelle et hugo fondateurs.jpg" alt="Christelle et Hugo" class="histoire-img">
+        <div class="histoire-img-badge">🎩 Les fondateurs — Christelle & Hugo</div>
+      </div>
+      <div class="histoire-text reveal">
+        <span class="section-tag">Notre histoire</span>
+        <h2 class="section-title">Nés d'un rêve,<br>devenus réalité</h2>
+        <p>Tout a commencé avec une idée simple : <strong>créer un endroit où les gens se sentent vraiment bien.</strong> Pas un restaurant de plus, pas un bar ordinaire — une guinguette.</p>
+        <p>Christelle et Hugo ont voulu <strong>faire voyager les habitants du territoire</strong> sans qu'ils aient besoin de prendre la route. Un cadre de château, des caravanes vintage, des guirlandes, de la musique live.</p>
+        <p>Depuis l'ouverture, <strong>Chez Marie-Rose est devenu bien plus qu'une guinguette</strong> — c'est le rendez-vous incontournable de l'été en Loire-Atlantique.</p>
+        <span class="histoire-noms">— Christelle & Hugo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESSE -->
+<section id="presse">
+  <div class="section-inner">
+    <span class="section-tag">Ils en parlent</span>
+    <h2 class="section-title">La presse a remarqué Marie-Rose</h2>
+    <div class="presse-layout reveal">
+      <a href="https://www.ouest-france.fr/pays-de-la-loire/la-limouziniere-44310/on-veut-les-faire-voyager-a-la-limouziniere-louverture-de-la-guinguette-cest-pour-bientot-5208435e-0f12-11f0-99ee-c63518a0304d" target="_blank" class="presse-card">
+        <img src="1280px-Ouest-France_logo.svg.png" alt="Ouest-France" class="presse-logo of">
+        <div class="presse-sep"></div>
+        <p class="presse-quote">« <strong>On veut les faire voyager</strong> — à La Limouzinière, l'ouverture de la guinguette, c'est pour bientôt. »</p>
+        <span class="presse-arrow">→</span>
+      </a>
+      <a href="https://actu.fr/pays-de-la-loire/la-limouziniere_44083/loire-atlantique-la-guinguette-est-de-retour-pour-lete-au-logis-porche-de-la-touche_62634050.html" target="_blank" class="presse-card">
+        <img src="logo actu.fr.png" alt="actu.fr" class="presse-logo">
+        <div class="presse-sep"></div>
+        <p class="presse-quote">« <strong>La guinguette est de retour pour l'été</strong> au Logis Porche de la Touche, en Loire-Atlantique. »</p>
+        <span class="presse-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMATION -->
+<section id="programmation">
+  <div class="section-inner">
+    <span class="section-tag">Agenda 2026</span>
+    <h2 class="section-title">La programmation de l'été</h2>
+    <p class="section-lead">De mai à septembre, chaque mois apporte son lot de surprises.</p>
+
+    <div class="prog-next reveal">
+      <span class="prog-next-icon">🎤</span>
+      <div>
+        <div class="prog-next-label">🔥 Prochain événement</div>
+        <div class="prog-next-title">Karaoké</div>
+        <div class="prog-next-date">Vendredi 29 mai · dès 20h30 · Chantez jusqu'au bout de la nuit !</div>
+      </div>
+    </div>
+
+    <div class="prog-tabs">
+      <button class="prog-tab active" onclick="showMonth('mai',this)">Mai</button>
+      <button class="prog-tab" onclick="showMonth('juin',this)">Juin</button>
+      <button class="prog-tab" onclick="showMonth('juillet',this)">Juillet</button>
+      <button class="prog-tab" onclick="showMonth('aout',this)">Août</button>
+      <button class="prog-tab" onclick="showMonth('septembre',this)">Septembre</button>
+    </div>
+
+    <div class="prog-month active" id="prog-mai">
+      <div class="prog-events">
+        <div class="prog-event"><div><div class="prog-event-day">Ven</div><div class="prog-event-num">1</div></div><div><div class="prog-event-name">🎉 Ouverture de la saison</div><div class="prog-event-desc">Le rendez-vous du printemps a sonné ! Joignez-vous à nous pour l'ouverture des caravanes !</div></div><span class="prog-event-time">dès 16h</span></div>
+        <div class="prog-event"><div><div class="prog-event-day">Sam–Dim</div><div class="prog-event-num">2&3</div></div><div><div class="prog-event-name">🎡 Guinguette XXL</div><div class="prog-event-desc">Sam : Châteaux gonflables, jeux, blind test, DJ, Food truck · Dim : Barbecue et jeux</div></div><span class="prog-event-time">dès 14h</span></div>
+        <div class="prog-event highlight"><div><div class="prog-event-day">Ven</div><div class="prog-event-num">29</div></div><div><div class="prog-event-name">🎤 Karaoké</div><div class="prog-event-desc">Chantez jusqu'au bout de la nuit !</div></div><span class="prog-event-time">dès 20h30</span></div>
+        <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">30</div></div><div><div class="prog-event-name">🎵 Concert KARINEK</div><div class="prog-event-desc">Venez danser sur les reprises de chansons françaises de Karine K sous les guirlandes.</div></div><span class="prog-event-time">20h–22h</span></div>
+      </div>
+    </div>
+
+    <div class="prog-month" id="prog-juin">
+      <div class="prog-events">
+        <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">6</div></div><div><div class="prog-event-name">😂 Stand Up Comedy</div><div class="prog-event-desc">Soirée spéciale rire au Château de la Touche avec deux représentations d'artistes comiques.</div></div><span class="prog-event-time">dès 19h</span></div>
+        <div class="prog-event"><div><div class="prog-event-day">Dim</div><div class="prog-event-num">7</div></div><div><div class="prog-event-name">🔥 Barbecue plancha</div><div class="prog-event-desc">Premier dimanche du mois ! Saucisses et merguez. Sur réservation.</div></div><span class="prog-event-time">dès 12h</span></div>
+        <div class="prog-event highlight"><div><div class="prog-event-day">Ven</div><div class="prog-event-num">12</div></div><div><div class="prog-event-name">🕺 Just Dance</div><div class="prog-event-desc">Venez danser devant l'écran géant au rythme du jeu Just Dance sur Nintendo Switch.</div></div><span class="prog-event-time">dès 20h30</span></div>
+      </div>
+    </div>
+
+    <div class="prog-month" id="prog-juillet">
+      <div class="prog-events">
+        <div class="prog-event"><div><div class="prog-event-day">Dim</div><div class="prog-event-num">5</div></div><div><div class="prog-event-name">🔥 Barbecue plancha</div><div class="prog-event-desc">Premier dimanche du mois ! Sur réservation.</div></div><span class="prog-event-time">dès 12h</span></div>
+        <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">25</div></div><div><div class="prog-event-name">🎵 Concert Cumbuca</div><div class="prog-event-desc">Venez danser sous les guirlandes au rythme des chansons du duo brésilien Bia Letica et Léo Corréa.</div></div><span class="prog-event-time">20h–22h</span></div>
+      </div>
+    </div>
+
+    <div class="prog-month" id="prog-aout">
+      <div class="prog-events">
+        <div class="prog-event"><div><div class="prog-event-day">Dim</div><div class="prog-event-num">2</div></div><div><div class="prog-event-name">🔥 Barbecue plancha</div><div class="prog-event-desc">Premier dimanche du mois ! Sur réservation.</div></div><span class="prog-event-time">dès 12h</span></div>
+        <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">8</div></div><div><div class="prog-event-name">🎵 Concert AIKU</div><div class="prog-event-desc">Venez danser au rythme du beatbox et de l'accordéon. Artistes : Epok & Balaz.</div></div><span class="prog-event-time">20h30–22h</span></div>
+      </div>
+    </div>
+
+    <div class="prog-month" id="prog-septembre">
+      <div class="prog-events">
+        <div class="prog-event"><div><div class="prog-event-day">Sam–Dim</div><div class="prog-event-num">19&20</div></div><div><div class="prog-event-name">🏰 Journées du Patrimoine</div><div class="prog-event-desc">Le Château ouvre ses portes — la Guinguette vous accueille pour cette occasion spéciale.</div></div><span class="prog-event-time">dès 14h</span></div>
+        <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">26</div></div><div><div class="prog-event-name">🎉 Closing de la saison</div><div class="prog-event-desc">Venez célébrer une dernière fois la Guinguette : DJ, planches et cocktails pour une soirée mémorable.</div></div><span class="prog-event-time">dès 16h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-inner">
+    <span class="section-tag">À la carte</span>
+    <h2 class="section-title">Ce qu'on mange & ce qu'on boit</h2>
+    <p class="section-lead">Service au comptoir · Produits locaux · Nos producteurs sur l'ardoise.</p>
+    <div class="menu-cols">
+      <div class="reveal">
+        <div class="menu-col-title">🍽️ À manger</div>
+        <div class="menu-section"><span class="menu-section-label">Nos planches</span>
+          <div class="menu-item"><div><div class="menu-item-name">Fromages Bio</div><div class="menu-item-sub">4 variétés, crudités, panière de pain</div></div><div class="menu-item-price">10€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Charcuteries</div><div class="menu-item-sub">4 variétés, paté du Chef, crudités, panière de pain</div></div><div class="menu-item-price">15€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mixte</div><div class="menu-item-sub">Le meilleur des deux mondes</div></div><div class="menu-item-price">22€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">À tartiner</span>
+          <div class="menu-item"><div><div class="menu-item-name">Tapenade fait maison</div><div class="menu-item-sub">Olives vertes, noires ou tomates séchées</div></div><div class="menu-item-price">3,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Houmous fait maison</div></div><div class="menu-item-price">3,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Chips</div></div><div class="menu-item-price">1,5€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Le chaud</span>
+          <div class="menu-item"><div><div class="menu-item-name">Monsieur Grilled Cheese</div><div class="menu-item-sub">Pain de campagne, charcuterie du jour, fromage BIO, salade</div></div><div class="menu-item-price">9€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Végé Grilled Cheese</div><div class="menu-item-sub">Pain de campagne, tapenade, tomates séchées, fromage BIO, salade</div></div><div class="menu-item-price">8€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Camembert Rôti</div><div class="menu-item-sub">+ pommes de terre (+2€)</div></div><div class="menu-item-price">9€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Sucrés</span>
+          <div class="menu-item"><div><div class="menu-item-name">Cookie fait maison</div></div><div class="menu-item-price">2€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Glace à l'eau</div></div><div class="menu-item-price">1,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cornetto</div><div class="menu-item-sub">Vanille ou chocolat</div></div><div class="menu-item-price">2,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Magnum</div><div class="menu-item-sub">Amande, chocolat blanc, classique</div></div><div class="menu-item-price">2,5€</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="menu-col-title boissons">🍺 À boire</div>
+        <div class="menu-section"><span class="menu-section-label">Bières pression</span>
+          <div class="menu-item"><div><div class="menu-item-name">Blonde 4,5°</div><div class="menu-item-sub">Demi / Pinte / Pichet</div></div><div class="menu-item-price">3€ / 5,5€ / 16€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Blanche 4,5°</div><div class="menu-item-sub">Demi / Pinte / Pichet</div></div><div class="menu-item-price">3,5€ / 6,5€ / 19€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bière en bouteille 33cl</div></div><div class="menu-item-price">5,5€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Vins</span>
+          <div class="menu-item"><div><div class="menu-item-name">Muscadet – Malidain Bio</div></div><div class="menu-item-price">4€ / 19€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Chardonnay – Malidain Bio</div></div><div class="menu-item-price">4€ / 19€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Syrah – Domaine Flores, Languedoc</div></div><div class="menu-item-price">4€ / 20€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Merlot – La Garnaudière</div></div><div class="menu-item-price">3€ / 15€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cuvée Prestige Rosé – La Garnaudière</div></div><div class="menu-item-price">3€ / 15€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Cocktails</span>
+          <div class="menu-item"><div><div class="menu-item-name">Aperol Spritz</div></div><div class="menu-item-price">7,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Hugo Spritz</div></div><div class="menu-item-price">8,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Limoncello Spritz</div></div><div class="menu-item-price">8,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Martini Spritz</div></div><div class="menu-item-price">8,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cocktail du Moment</div></div><div class="menu-item-price">7€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bleue ✨</div><div class="menu-item-sub">Vin blanc, curaçao, pina colada, fleur de sureau</div></div><div class="menu-item-price">5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Exotic ✨</div><div class="menu-item-sub">Vin blanc, passion, abricot, poire</div></div><div class="menu-item-price">5€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Softs</span>
+          <div class="menu-item"><div><div class="menu-item-name">Canette 33cl</div><div class="menu-item-sub">Coca, Fuzetea, Orangina, Oasis</div></div><div class="menu-item-price">2,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sirop + eau</div><div class="menu-item-sub">Citron, Menthe, Pêche, Grenadine</div></div><div class="menu-item-price">1,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Jus</div><div class="menu-item-sub">Pomme, Orange, Ananas</div></div><div class="menu-item-price">3€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Perrier</div></div><div class="menu-item-price">3€</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<div id="galerie">
+  <div class="galerie-strip">
+    <div class="galerie-item"><img src="PHOTO-2026-05-04-22-51-53.jpg" alt="" class="galerie-img"></div>
+    <div class="galerie-item"><img src="photo guinguette 1.jpg" alt="" class="galerie-img"></div>
+    <div class="galerie-item"><img src="PHOTO-2026-05-04-22-51-53 2.jpg" alt="" class="galerie-img"></div>
+    <div class="galerie-item"><img src="photo guinguette2.jpg" alt="" class="galerie-img"></div>
+    <div class="galerie-item"><img src="Design sans titre (4).png" alt="" class="galerie-img" style="object-fit:contain;background:#f5f0e8;"></div>
+    <div class="galerie-item"><img src="photo christelle et hugo fondateurs.jpg" alt="" class="galerie-img"></div>
+  </div>
+</div>
+
+<!-- LIEU -->
+<section id="lieu">
+  <div class="section-inner">
+    <span class="section-tag">Nous trouver</span>
+    <h2 class="section-title">On vous attend au Château</h2>
+    <div class="lieu-layout reveal">
+      <div class="lieu-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2706.!2d-1.655!3d46.93!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48032b7e7f!2sCh%C3%A2teau+de+la+Touche%2C+La+Limouzi%C3%A8re%2C+44310!5e0!3m2!1sfr!2sfr!4v1" allowfullscreen="" loading="lazy" title="Carte"></iframe>
+      </div>
+      <div class="lieu-infos">
+        <div class="lieu-info-block"><div class="lieu-info-icon">📍</div><div><div class="lieu-info-label">Adresse</div><div class="lieu-info-val"><strong>Château de la Touche</strong><br>La Limouzinière 44310<br>Loire-Atlantique</div></div></div>
+        <div class="lieu-info-block"><div class="lieu-info-icon">🕐</div><div><div class="lieu-info-label">Horaires</div><div class="lieu-info-val"><strong>Mercredi au Samedi</strong> — 16h à minuit<br><strong>Dimanche</strong> — 16h à 22h<br><em style="font-size:0.82rem;color:#999;">Saison mai à septembre</em></div></div></div>
+        <div class="lieu-info-block"><div class="lieu-info-icon">🚗</div><div><div class="lieu-info-label">Parking</div><div class="lieu-info-val">Gratuit · Sans réservation · Accessible en voiture</div></div></div>
+        <div class="lieu-info-block"><div class="lieu-info-icon">👨‍👩‍👧</div><div><div class="lieu-info-label">Public</div><div class="lieu-info-val">Familles, amis, enfants bienvenus · Coin jeux sur place</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="section-inner">
+    <span class="section-tag">Restez connectés</span>
+    <h2 class="section-title">Ne ratez plus aucun événement</h2>
+    <p style="color:#555;max-width:500px;margin:12px auto 0;">La programmation, les coulisses, les photos de soirées… tout se passe sur nos réseaux !</p>
+    <div class="social-btns">
+      <a class="social-btn fb" href="https://www.facebook.com/p/Chez-Marie-Rose-Guinguette-61573210016946/" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a class="social-btn ig" href="https://www.instagram.com/chezmarierose_guinguette/" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer-logo" src="CMRG-logo-complet-bleu-inverse.png" alt="Chez Marie-Rose Guinguette">
+  <p><strong style="color:white;">Chez Marie-Rose — Guinguette</strong><br>Château de la Touche · La Limouzinière 44310 · Loire-Atlantique</p>
+  <p style="margin-top:8px;"><a href="https://www.instagram.com/chezmarierose_guinguette/">Instagram</a> · <a href="https://www.facebook.com/p/Chez-Marie-Rose-Guinguette-61573210016946/">Facebook</a></p>
+  <p style="margin-top:16px;font-size:0.75rem;opacity:0.4;">© 2026 Chez Marie-Rose Guinguette</p>
+</footer>
+
+<script>
+function showMonth(month, btn) {
+  document.querySelectorAll('.prog-month').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.prog-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('prog-' + month).classList.add('active');
+  btn.classList.add('active');
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 100);
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.background =
+    window.scrollY > 80 ? 'rgba(0,50,60,0.98)' : 'rgba(0,114,139,0.95)';
+});
+</script>
+</body>
+</html>
