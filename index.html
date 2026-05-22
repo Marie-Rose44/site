@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chez Marie-Rose – Guinguette</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ═══ ÉDITEUR ═══ */
+#edit-toggle {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  background: #E461A1; color: white; border: none; border-radius: 50px;
+  padding: 14px 24px; font-size: 1rem; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 30px rgba(228,97,161,0.5); font-family: 'DM Sans', sans-serif;
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.3s;
+}
+#edit-toggle:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(228,97,161,0.6); }
+
+#edit-panel {
+  position: fixed; top: 0; right: -480px; width: 460px; height: 100vh;
+  background: white; z-index: 9998; box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+  overflow-y: auto; transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+  font-family: 'DM Sans', sans-serif;
+}
+#edit-panel.open { right: 0; }
+
+.panel-header {
+  background: #00728B; color: white; padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 1;
+}
+.panel-header h3 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.panel-close { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; padding: 0; line-height: 1; }
+
+.panel-tabs {
+  display: flex; border-bottom: 2px solid #f0f0f0;
+  overflow-x: auto; gap: 0;
+}
+.panel-tab {
+  padding: 12px 16px; border: none; background: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+  color: #888; white-space: nowrap; transition: all 0.2s;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+}
+.panel-tab.active { color: #00728B; border-bottom-color: #00728B; }
+
+.panel-content { padding: 20px 24px; display: none; }
+.panel-content.active { display: block; }
+
+.field-group { margin-bottom: 20px; }
+.field-label {
+  display: block; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin-bottom: 6px;
+}
+.field-input, .field-textarea {
+  width: 100%; border: 1.5px solid #e8e8e8; border-radius: 10px;
+  padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  color: #333; transition: border-color 0.2s; outline: none;
+}
+.field-input:focus, .field-textarea:focus { border-color: #00728B; }
+.field-textarea { resize: vertical; min-height: 80px; }
+
+.color-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.color-label { font-size: 0.82rem; color: #555; flex: 1; }
+.color-input { width: 44px; height: 36px; border: none; border-radius: 8px; cursor: pointer; padding: 2px; background: none; }
+
+.apply-btn {
+  width: 100%; background: #00728B; color: white; border: none;
+  border-radius: 12px; padding: 14px; font-size: 1rem; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 8px;
+  transition: all 0.2s;
+}
+.apply-btn:hover { background: #005f75; }
+.apply-btn.pink { background: #E461A1; }
+.apply-btn.pink:hover { background: #c95793; }
+
+.section-subtitle {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #00728B; margin: 24px 0 12px;
+  padding-bottom: 6px; border-bottom: 1px solid #e8e8e8;
+}
+
+.save-notice {
+  background: #E8EDDA; border-radius: 10px; padding: 12px 14px;
+  font-size: 0.8rem; color: #555; margin-top: 16px; line-height: 1.5;
+}
+.save-notice strong { color: #2D3318; }
+
+.toast {
+  position: fixed; bottom: 90px; right: 28px; z-index: 99999;
+  background: #2D3318; color: white; padding: 12px 20px; border-radius: 12px;
+  font-size: 0.85rem; font-weight: 600; font-family: 'DM Sans', sans-serif;
+  transform: translateY(20px); opacity: 0; transition: all 0.3s;
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ═══ SITE ═══ */
+:root {
+  --principal: #00728B; --accent: #E461A1; --corail: #FF7251;
+  --olive: #8E9A63; --teal-light: #43B9C7; --pink-dark: #C95793;
+  --olive-dark: #2D3318; --cream: #FBF9F3; --dark: #1a1a2e;
+  --pastel-coral: #FFE5DC; --pastel-teal: #D4EEF3;
+  --pastel-pink: #FAE0EF; --pastel-olive: #E8EDDA;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:white; color:var(--dark); overflow-x:hidden; }
+
+nav { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:14px 40px; background:rgba(0,114,139,0.95); backdrop-filter:blur(10px); transition:all 0.3s; }
+.nav-logo { height:46px; filter:brightness(10); }
+nav ul { list-style:none; display:flex; gap:28px; }
+nav ul li a { color:var(--cream); text-decoration:none; font-weight:500; font-size:0.85rem; letter-spacing:0.06em; text-transform:uppercase; opacity:0.9; transition:opacity 0.2s; }
+nav ul li a:hover { opacity:1; color:var(--teal-light); }
+.nav-cta { background:var(--accent)!important; color:white!important; padding:8px 20px; border-radius:30px; font-weight:700!important; opacity:1!important; }
+
+#hero { position:relative; height:100vh; min-height:650px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--dark); }
+.hero-bg-img { position:absolute; inset:0; background-image:url('hero-section.png'); background-size:cover; background-position:center; z-index:0; }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg, rgba(0,30,40,0.65) 0%, rgba(0,114,139,0.45) 60%, rgba(0,20,30,0.7) 100%); z-index:1; }
+.hero-deco { display:none; }
+.hero-content { position:relative; z-index:2; text-align:center; color:white; padding:0 20px; animation:fadeUp 1s ease-out 0.3s both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.hero-eyebrow { font-size:0.85rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(255,255,255,0.85); margin-bottom:16px; }
+.hero-title { font-weight:500; font-size:clamp(3rem,8vw,6.5rem); line-height:1.05; margin-bottom:8px; letter-spacing:-0.02em; color:white; }
+.hero-script { font-family:'Dancing Script',cursive; font-size:clamp(2rem,5vw,3.8rem); color:var(--teal-light); display:block; margin-bottom:24px; }
+.hero-tagline { font-size:clamp(1rem,2.5vw,1.3rem); font-weight:300; max-width:560px; margin:0 auto 36px; line-height:1.6; color:rgba(255,255,255,0.9); }
+.hero-badges { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:40px; }
+.badge { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); backdrop-filter:blur(6px); color:white; padding:6px 16px; border-radius:30px; font-size:0.8rem; font-weight:500; }
+.hero-btn { display:inline-block; background:var(--accent); color:white; text-decoration:none; font-weight:600; font-size:1rem; padding:16px 40px; border-radius:50px; transition:all 0.3s; box-shadow:0 8px 30px rgba(228,97,161,0.4); }
+.hero-btn:hover { transform:translateY(-3px); }
+.hero-scroll { position:absolute; bottom:32px; left:50%; transform:translateX(-50%); color:white; opacity:0.6; animation:bounce 2s infinite; font-size:1.4rem; }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+section { padding:90px 20px; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-tag { display:inline-block; background:var(--principal); color:white; font-size:0.72rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; padding:5px 14px; border-radius:30px; margin-bottom:16px; }
+.section-title { font-weight:500; font-size:clamp(2rem,4vw,3rem); line-height:1.15; margin-bottom:16px; color:var(--principal); letter-spacing:-0.02em; }
+.section-lead { font-size:1.1rem; color:#555; max-width:580px; line-height:1.7; margin-bottom:50px; }
+
+#avantages { background:var(--pastel-teal); }
+.avantages-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px; }
+.avantage-card { background:white; border:1px solid rgba(0,114,139,0.12); border-radius:20px; padding:32px 24px; transition:transform 0.3s; }
+.avantage-card:hover { transform:translateY(-6px); }
+.avantage-icon { font-size:2.4rem; margin-bottom:16px; display:block; }
+.avantage-title { font-weight:500; font-size:1.1rem; color:var(--principal); margin-bottom:10px; }
+.avantage-desc { font-size:0.9rem; color:#666; line-height:1.6; }
+
+#avis { background:var(--pastel-pink); }
+.avis-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+.avis-card { background:white; border-radius:20px; padding:28px; position:relative; border-left:4px solid var(--teal-light); transition:transform 0.3s; }
+.avis-card:hover { transform:translateY(-4px); }
+.avis-stars { color:var(--corail); font-size:1rem; margin-bottom:14px; }
+.avis-text { font-size:0.9rem; color:#555; line-height:1.7; margin-bottom:18px; font-style:italic; }
+.avis-author { font-weight:600; font-size:0.85rem; color:var(--principal); }
+.avis-scores { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.avis-score { background:var(--cream); border-radius:20px; padding:3px 10px; font-size:0.72rem; font-weight:600; color:var(--principal); }
+.avis-quote-mark { position:absolute; top:20px; right:22px; font-size:3.5rem; color:var(--teal-light); opacity:0.18; font-family:Georgia,serif; line-height:1; }
+
+#histoire { background:var(--pastel-pink); }
+.histoire-layout { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.histoire-img { width:100%; border-radius:24px; object-fit:cover; height:480px; display:block; }
+.histoire-img-wrap { position:relative; }
+.histoire-img-badge { position:absolute; bottom:-20px; right:-20px; background:var(--accent); color:white; padding:18px 22px; border-radius:16px; font-weight:600; font-size:1rem; line-height:1.3; box-shadow:0 8px 30px rgba(228,97,161,0.35); }
+.histoire-text p { font-size:1rem; line-height:1.8; color:#555; margin-bottom:18px; }
+.histoire-text p strong { color:var(--principal); }
+.histoire-noms { font-family:'Dancing Script',cursive; font-size:1.6rem; color:var(--principal); margin-top:24px; display:block; }
+
+#presse { background:var(--pastel-olive); }
+.presse-layout { display:flex; flex-direction:column; gap:28px; }
+.presse-card { background:white; border-radius:20px; padding:30px 36px; display:flex; align-items:center; gap:36px; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:transform 0.3s; text-decoration:none; color:inherit; }
+.presse-card:hover { transform:translateY(-3px); }
+.presse-logo { height:38px; object-fit:contain; flex-shrink:0; }
+.presse-logo.of { background:black; padding:6px 10px; border-radius:8px; }
+.presse-sep { width:2px; height:50px; background:var(--cream); flex-shrink:0; }
+.presse-quote { font-size:1rem; color:#444; line-height:1.6; font-style:italic; }
+.presse-quote strong { color:var(--principal); font-style:normal; }
+.presse-arrow { margin-left:auto; color:var(--teal-light); font-size:1.4rem; flex-shrink:0; }
+
+#programmation { background:var(--pastel-teal); }
+.prog-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:36px; }
+.prog-tab { background:rgba(0,114,139,0.08); border:1px solid rgba(0,114,139,0.15); color:var(--principal); padding:8px 20px; border-radius:30px; cursor:pointer; font-weight:600; font-size:0.85rem; transition:all 0.25s; }
+.prog-tab.active,.prog-tab:hover { background:var(--accent); color:white; border-color:var(--accent); }
+.prog-month { display:none; }
+.prog-month.active { display:block; }
+.prog-next { background:var(--accent); border-radius:20px; padding:24px 30px; margin-bottom:24px; display:flex; align-items:center; gap:20px; color:white; }
+.prog-next-label { font-size:0.7rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; opacity:0.85; margin-bottom:4px; }
+.prog-next-title { font-weight:500; font-size:1.5rem; }
+.prog-next-date { font-size:0.9rem; opacity:0.85; margin-top:4px; }
+.prog-next-icon { font-size:2.5rem; flex-shrink:0; }
+.prog-events { display:flex; flex-direction:column; gap:14px; }
+.prog-event { background:white; border:1px solid rgba(0,114,139,0.1); border-radius:16px; padding:20px 24px; display:grid; grid-template-columns:80px 1fr auto; gap:16px; align-items:center; }
+.prog-event-day { font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--principal); }
+.prog-event-num { font-weight:500; font-size:2rem; line-height:1; color:var(--principal); }
+.prog-event-name { font-weight:500; font-size:1.05rem; color:var(--dark); margin-bottom:4px; }
+.prog-event-desc { font-size:0.82rem; color:#666; line-height:1.5; }
+.prog-event-time { background:var(--pastel-teal); color:var(--principal); font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:20px; white-space:nowrap; }
+.prog-event.highlight .prog-event-name { color:var(--accent); }
+.prog-event.highlight { border-color:rgba(228,97,161,0.25); }
+
+#menu { background:var(--pastel-coral); }
+.menu-cols { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+.menu-col-title { font-weight:500; font-size:1.8rem; color:var(--olive); margin-bottom:24px; }
+.menu-col-title.boissons { color:var(--principal); }
+.menu-section { margin-bottom:28px; }
+.menu-section-label { display:inline-block; background:white; border-radius:20px; padding:3px 12px; font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--principal); margin-bottom:12px; }
+.menu-item { display:flex; justify-content:space-between; align-items:flex-start; padding:10px 0; border-bottom:1px dashed rgba(0,0,0,0.08); gap:12px; }
+.menu-item:last-child { border-bottom:none; }
+.menu-item-name { font-weight:600; font-size:0.9rem; }
+.menu-item-sub { font-size:0.78rem; color:#777; margin-top:2px; }
+.menu-item-price { font-weight:600; font-size:1rem; color:var(--accent); white-space:nowrap; }
+
+#galerie { padding:0; }
+.galerie-strip { display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:300px 200px; gap:4px; overflow:hidden; }
+.galerie-item { overflow:hidden; }
+.galerie-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s,filter 0.5s; filter:brightness(0.92); }
+.galerie-img:hover { transform:scale(1.04); filter:brightness(1); }
+.galerie-item:nth-child(1){grid-column:span 2;grid-row:1}
+.galerie-item:nth-child(2){grid-column:span 1;grid-row:1}
+.galerie-item:nth-child(3){grid-column:span 2;grid-row:1}
+.galerie-item:nth-child(4){grid-column:span 1;grid-row:2}
+.galerie-item:nth-child(5){grid-column:span 2;grid-row:2}
+.galerie-item:nth-child(6){grid-column:span 2;grid-row:2}
+
+#lieu { background:var(--pastel-teal); }
+.lieu-layout { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start; }
+.lieu-map { border-radius:20px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.1); height:360px; }
+.lieu-map iframe { width:100%; height:100%; border:none; display:block; }
+.lieu-infos { display:flex; flex-direction:column; gap:24px; }
+.lieu-info-block { display:flex; gap:16px; align-items:flex-start; }
+.lieu-info-icon { width:44px; height:44px; border-radius:12px; background:var(--principal); color:white; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.lieu-info-label { font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal-light); margin-bottom:4px; }
+.lieu-info-val { font-size:0.95rem; color:#444; line-height:1.6; }
+.lieu-info-val strong { color:var(--dark); }
+
+#social { background:var(--pastel-olive); padding:70px 20px; text-align:center; }
+.social-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:32px; }
+.social-btn { display:flex; align-items:center; gap:10px; padding:14px 30px; border-radius:50px; font-weight:600; font-size:1rem; text-decoration:none; transition:all 0.3s; }
+.social-btn.fb { background:#1877f2; color:white; }
+.social-btn.ig { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:white; }
+.social-btn:hover { transform:translateY(-4px); }
+
+footer { background:var(--dark); color:rgba(255,255,255,0.6); text-align:center; padding:40px 20px; }
+.footer-logo { height:50px; margin-bottom:16px; filter:brightness(10) opacity(0.7); }
+footer p { font-size:0.82rem; line-height:1.8; }
+footer a { color:var(--teal-light); text-decoration:none; }
+
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s,transform 0.7s; }
+.reveal.visible { opacity:1; transform:none; }
+
+@media(max-width:800px){
+  nav ul{display:none} nav{padding:12px 20px}
+  .histoire-layout,.lieu-layout,.menu-cols{grid-template-columns:1fr}
+  .galerie-strip{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .galerie-item{grid-column:span 1!important;grid-row:auto!important;height:200px}
+  .prog-event{grid-template-columns:60px 1fr}
+  section{padding:60px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ PANNEAU ÉDITEUR ═══ -->
+<button id="edit-toggle" onclick="togglePanel()">✏️ Modifier le site</button>
+<div id="toast" class="toast">✅ Modifications appliquées !</div>
+
+<div id="edit-panel">
+  <div class="panel-header">
+    <h3>✏️ Éditeur du site</h3>
+    <button class="panel-close" onclick="togglePanel()">×</button>
+  </div>
+
+  <div class="panel-tabs">
+    <button class="panel-tab active" onclick="showTab('tab-general')">Général</button>
+    <button class="panel-tab" onclick="showTab('tab-hero')">Hero</button>
+    <button class="panel-tab" onclick="showTab('tab-histoire')">Histoire</button>
+    <button class="panel-tab" onclick="showTab('tab-avis')">Avis</button>
+    <button class="panel-tab" onclick="showTab('tab-prog')">Programme</button>
+    <button class="panel-tab" onclick="showTab('tab-couleurs')">Couleurs</button>
+  </div>
+
+  <!-- GÉNÉRAL -->
+  <div class="panel-content active" id="tab-general">
+    <div class="section-subtitle">Infos pratiques</div>
+    <div class="field-group">
+      <label class="field-label">Adresse</label>
+      <input class="field-input" id="e-adresse" value="Château de la Touche, La Limouzinière 44310">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Département</label>
+      <input class="field-input" id="e-dept" value="Loire-Atlantique">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Horaires</label>
+      <input class="field-input" id="e-horaires" value="Mercredi au Samedi 16h–minuit · Dimanche 16h–22h">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Saison</label>
+      <input class="field-input" id="e-saison" value="Saison mai à septembre">
+    </div>
+    <div class="section-subtitle">Réseaux sociaux</div>
+    <div class="field-group">
+      <label class="field-label">Lien Facebook</label>
+      <input class="field-input" id="e-facebook" value="https://www.facebook.com/p/Chez-Marie-Rose-Guinguette-61573210016946/">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Lien Instagram</label>
+      <input class="field-input" id="e-instagram" value="https://www.instagram.com/chezmarierose_guinguette/">
+    </div>
+    <button class="apply-btn" onclick="applyGeneral()">Appliquer les changements</button>
+    <div class="save-notice">💡 <strong>Pour sauvegarder</strong> : Fichier → Enregistrer (Ctrl+S) après avoir appliqué.</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="panel-content" id="tab-hero">
+    <div class="field-group">
+      <label class="field-label">Petite phrase en haut (eyebrow)</label>
+      <input class="field-input" id="e-eyebrow" value="📍 Château de la Touche · La Limouzinière">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Titre principal</label>
+      <input class="field-input" id="e-titre" value="Chez Marie-Rose">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Sous-titre en écriture cursive</label>
+      <input class="field-input" id="e-script" value="Guinguette">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Phrase d'accroche</label>
+      <textarea class="field-textarea" id="e-tagline">Sous les guirlandes, entre amis ou en famille — le rendez-vous de l'été en Loire-Atlantique.</textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Texte du bouton</label>
+      <input class="field-input" id="e-btn" value="Voir la programmation">
+    </div>
+    <div class="section-subtitle">Badges (séparés par des virgules)</div>
+    <div class="field-group">
+      <label class="field-label">Badges</label>
+      <input class="field-input" id="e-badges" value="🍷 Vins locaux, 🧀 Planches généreuses, 🎶 Concerts & events, 👨‍👩‍👧 Espace enfants">
+    </div>
+    <button class="apply-btn" onclick="applyHero()">Appliquer les changements</button>
+  </div>
+
+  <!-- HISTOIRE -->
+  <div class="panel-content" id="tab-histoire">
+    <div class="field-group">
+      <label class="field-label">Badge photo</label>
+      <input class="field-input" id="e-hist-badge" value="🎩 Les fondateurs — Christelle & Hugo">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Titre</label>
+      <input class="field-input" id="e-hist-titre" value="Nés d'un rêve, devenus réalité">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Paragraphe 1</label>
+      <textarea class="field-textarea" id="e-hist-p1">Tout a commencé avec une idée simple : créer un endroit où les gens se sentent vraiment bien. Pas un restaurant de plus, pas un bar ordinaire — une guinguette.</textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Paragraphe 2</label>
+      <textarea class="field-textarea" id="e-hist-p2">Christelle et Hugo ont voulu faire voyager les habitants du territoire sans qu'ils aient besoin de prendre la route. Un cadre de château, des caravanes vintage, des guirlandes, de la musique live.</textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Paragraphe 3</label>
+      <textarea class="field-textarea" id="e-hist-p3">Depuis l'ouverture, Chez Marie-Rose est devenu bien plus qu'une guinguette — c'est le rendez-vous incontournable de l'été en Loire-Atlantique.</textarea>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Signature</label>
+      <input class="field-input" id="e-hist-sign" value="— Christelle & Hugo">
+    </div>
+    <button class="apply-btn" onclick="applyHistoire()">Appliquer les changements</button>
+  </div>
+
+  <!-- AVIS -->
+  <div class="panel-content" id="tab-avis">
+    <p style="font-size:0.85rem;color:#666;margin-bottom:16px;">Modifie les 4 avis ci-dessous :</p>
+    <div id="avis-editor"></div>
+    <button class="apply-btn pink" onclick="addAvis()">+ Ajouter un avis</button>
+    <button class="apply-btn" onclick="applyAvis()" style="margin-top:8px;">Appliquer les avis</button>
+  </div>
+
+  <!-- PROGRAMME -->
+  <div class="panel-content" id="tab-prog">
+    <div class="section-subtitle">Prochain événement (bandeau rose)</div>
+    <div class="field-group">
+      <label class="field-label">Emoji</label>
+      <input class="field-input" id="e-next-emoji" value="🎤">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Nom de l'événement</label>
+      <input class="field-input" id="e-next-nom" value="Concert KARINEK">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Description / date</label>
+      <input class="field-input" id="e-next-desc" value="Vendredi 30 mai · 20h–22h · Reprises de chansons françaises sous les guirlandes">
+    </div>
+    <button class="apply-btn" onclick="applyProchain()">Appliquer</button>
+    <div class="save-notice" style="margin-top:16px;">💡 Pour ajouter/modifier des événements dans les onglets du calendrier, édite la variable PROGRAMMATION dans le code source du fichier.</div>
+  </div>
+
+  <!-- COULEURS -->
+  <div class="panel-content" id="tab-couleurs">
+    <p style="font-size:0.82rem;color:#666;margin-bottom:16px;">Clique sur une couleur pour la changer :</p>
+    <div class="color-row"><span class="color-label">🎨 Couleur principale (titres, nav, icônes)</span><input type="color" class="color-input" id="c-principal" value="#00728B" oninput="applyColor('--principal',this.value)"></div>
+    <div class="color-row"><span class="color-label">💗 Accent (boutons, prix, highlights)</span><input type="color" class="color-input" id="c-accent" value="#E461A1" oninput="applyColor('--accent',this.value)"></div>
+    <div class="color-row"><span class="color-label">🍊 Corail</span><input type="color" class="color-input" id="c-corail" value="#FF7251" oninput="applyColor('--corail',this.value)"></div>
+    <div class="color-row"><span class="color-label">🫒 Olive</span><input type="color" class="color-input" id="c-olive" value="#8E9A63" oninput="applyColor('--olive',this.value)"></div>
+    <div class="section-subtitle">Fonds de sections</div>
+    <div class="color-row"><span class="color-label">Fond Hero & Menu (corail pastel)</span><input type="color" class="color-input" id="c-pcoral" value="#FFE5DC" oninput="applyColor('--pastel-coral',this.value)"></div>
+    <div class="color-row"><span class="color-label">Fond Avantages & Programme (teal pastel)</span><input type="color" class="color-input" id="c-pteal" value="#D4EEF3" oninput="applyColor('--pastel-teal',this.value)"></div>
+    <div class="color-row"><span class="color-label">Fond Avis & Histoire (rose pastel)</span><input type="color" class="color-input" id="c-ppink" value="#FAE0EF" oninput="applyColor('--pastel-pink',this.value)"></div>
+    <div class="color-row"><span class="color-label">Fond Presse & Réseaux (olive pastel)</span><input type="color" class="color-input" id="c-polive" value="#E8EDDA" oninput="applyColor('--pastel-olive',this.value)"></div>
+    <div class="save-notice" style="margin-top:20px;">⚡ Les couleurs s'appliquent en temps réel sur le site ! Sauvegarde le fichier quand tu es satisfaite.</div>
+  </div>
+</div>
+
+<!-- ═══ SITE ═══ -->
+<nav>
+  <img class="nav-logo" src="CMRG-logo-complet-bleu-inverse.png" alt="Chez Marie-Rose">
+  <ul>
+    <li><a href="#avantages">La Guinguette</a></li>
+    <li><a href="#programmation">Programme</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#histoire">Notre histoire</a></li>
+    <li><a href="#lieu">Nous trouver</a></li>
+    <li><a class="nav-cta link-ig" href="https://www.instagram.com/chezmarierose_guinguette/" target="_blank">Suivre l'actu →</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" id="s-eyebrow">📍 Château de la Touche · La Limouzinière</p>
+    <h1 class="hero-title" id="s-titre">Chez Marie-Rose</h1>
+    <span class="hero-script" id="s-script">Guinguette</span>
+    <p class="hero-tagline" id="s-tagline">Sous les guirlandes, entre amis ou en famille — le rendez-vous de l'été en Loire-Atlantique.</p>
+    <div class="hero-badges" id="s-badges">
+      <span class="badge">🍷 Vins locaux</span>
+      <span class="badge">🧀 Planches généreuses</span>
+      <span class="badge">🎶 Concerts & events</span>
+      <span class="badge">👨‍👩‍👧 Espace enfants</span>
+    </div>
+    <a id="s-btn" href="#programmation" class="hero-btn">Voir la programmation</a>
+  </div>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<section id="avantages">
+  <div class="section-inner">
+    <span class="section-tag">Pourquoi nous</span>
+    <h2 class="section-title">Un endroit qui donne<br>envie de revenir</h2>
+    <p class="section-lead">Une guinguette à taille humaine, pensée pour créer de vrais moments de bonheur.</p>
+    <div class="avantages-grid reveal">
+      <div class="avantage-card"><span class="avantage-icon">🧀</span><div class="avantage-title">Produits locaux & bios</div><p class="avantage-desc">Fromages bios du pays, charcuteries artisanales, vins de producteurs voisins.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">🎶</span><div class="avantage-title">Concerts & animations</div><p class="avantage-desc">Concerts live, karaoké, Just Dance, stand-up… Jamais deux soirées pareilles.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">👨‍👩‍👧</span><div class="avantage-title">Famille & enfants bienvenus</div><p class="avantage-desc">Coin jeux pour les petits, ambiance douce. Un lieu où tout le monde trouve sa place.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">🌅</span><div class="avantage-title">Couchers de soleil magiques</div><p class="avantage-desc">Le cadre du Château de la Touche offre des panoramas à couper le souffle.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">🚗</span><div class="avantage-title">Facile d'accès</div><p class="avantage-desc">Grand parking gratuit, sans réservation obligatoire.</p></div>
+      <div class="avantage-card"><span class="avantage-icon">🤝</span><div class="avantage-title">Accueil chaleureux</div><p class="avantage-desc">Christelle et Hugo sont là, souriants. Ici on est chez soi — chez Marie-Rose.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="section-inner">
+    <span class="section-tag">Ils en parlent mieux que nous</span>
+    <h2 class="section-title">Ce que disent<br>nos habitués</h2>
+    <div style="text-align:center;margin-bottom:40px;display:flex;align-items:center;justify-content:center;gap:12px;color:#666;font-size:0.9rem;">
+      <span style="color:var(--corail);font-size:1.3rem;">★★★★★</span>
+      <span><strong>5/5</strong> sur Google · Des dizaines d'avis unanimes</span>
+    </div>
+    <div class="avis-grid" id="s-avis-grid">
+      <div class="avis-card reveal"><div class="avis-quote-mark">"</div><div class="avis-stars">★★★★★</div><p class="avis-text">Lillois de passage, on est tombés par hasard sur cette guinguette et c'est un vrai coup de cœur ! Un petit havre de convivialité.</p><div class="avis-author">Visiteur lillois</div><div class="avis-scores"><span class="avis-score">Cuisine 5/5</span><span class="avis-score">Service 5/5</span><span class="avis-score">Ambiance 5/5</span></div></div>
+      <div class="avis-card reveal"><div class="avis-quote-mark">"</div><div class="avis-stars">★★★★★</div><p class="avis-text">Une superbe soirée entre copains, puis en famille ! On y retourne forcément chez Marie-Rose. Les planches sont généreuses.</p><div class="avis-author">Client fidèle</div><div class="avis-scores"><span class="avis-score">Cuisine 5/5</span><span class="avis-score">Service 5/5</span><span class="avis-score">Ambiance 5/5</span></div></div>
+      <div class="avis-card reveal"><div class="avis-quote-mark">"</div><div class="avis-stars">★★★★★</div><p class="avis-text">Un super endroit familial. La planche mixte est excellente. Il y a même un coin pour les enfants. Je recommande +++</p><div class="avis-author">Un père de famille</div></div>
+      <div class="avis-card reveal"><div class="avis-quote-mark">"</div><div class="avis-stars">★★★★★</div><p class="avis-text">De passage et superbe expérience ! Accueil, service et produits de qualité. Ambiance chaleureuse et jeux pour les enfants.</p><div class="avis-author">De passage en Loire-Atlantique</div><div class="avis-scores"><span class="avis-score">Cuisine 5/5</span><span class="avis-score">Service 5/5</span><span class="avis-score">Ambiance 5/5</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="histoire">
+  <div class="section-inner">
+    <div class="histoire-layout">
+      <div class="histoire-img-wrap reveal">
+        <img src="photo christelle et hugo fondateurs.jpg" alt="Christelle et Hugo" class="histoire-img">
+        <div class="histoire-img-badge" id="s-hist-badge">🎩 Les fondateurs — Christelle & Hugo</div>
+      </div>
+      <div class="histoire-text reveal">
+        <span class="section-tag">Notre histoire</span>
+        <h2 class="section-title" id="s-hist-titre">Nés d'un rêve, devenus réalité</h2>
+        <p id="s-hist-p1">Tout a commencé avec une idée simple : <strong>créer un endroit où les gens se sentent vraiment bien.</strong> Pas un restaurant de plus, pas un bar ordinaire — une guinguette.</p>
+        <p id="s-hist-p2">Christelle et Hugo ont voulu <strong>faire voyager les habitants du territoire</strong> sans qu'ils aient besoin de prendre la route. Un cadre de château, des caravanes vintage, des guirlandes, de la musique live.</p>
+        <p id="s-hist-p3">Depuis l'ouverture, <strong>Chez Marie-Rose est devenu bien plus qu'une guinguette</strong> — c'est le rendez-vous incontournable de l'été en Loire-Atlantique.</p>
+        <span class="histoire-noms" id="s-hist-sign">— Christelle & Hugo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="presse" style="padding:80px 20px;background:var(--pastel-olive);">
+  <div class="section-inner">
+    <span class="section-tag">Ils en parlent</span>
+    <h2 class="section-title">La presse a remarqué Marie-Rose</h2>
+    <div class="presse-layout reveal">
+      <a href="https://www.ouest-france.fr/pays-de-la-loire/la-limouziniere-44310/on-veut-les-faire-voyager-a-la-limouziniere-louverture-de-la-guinguette-cest-pour-bientot-5208435e-0f12-11f0-99ee-c63518a0304d" target="_blank" class="presse-card">
+        <img src="1280px-Ouest-France_logo.svg.png" alt="Ouest-France" class="presse-logo of">
+        <div class="presse-sep"></div>
+        <p class="presse-quote">« <strong>On veut les faire voyager</strong> — à La Limouzinière, l'ouverture de la guinguette, c'est pour bientôt. »</p>
+        <span class="presse-arrow">→</span>
+      </a>
+      <a href="https://actu.fr/pays-de-la-loire/la-limouziniere_44083/loire-atlantique-la-guinguette-est-de-retour-pour-lete-au-logis-porche-de-la-touche_62634050.html" target="_blank" class="presse-card">
+        <img src="logo actu.fr.png" alt="actu.fr" class="presse-logo">
+        <div class="presse-sep"></div>
+        <p class="presse-quote">« <strong>La guinguette est de retour pour l'été</strong> au Logis Porche de la Touche, en Loire-Atlantique. »</p>
+        <span class="presse-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="programmation">
+  <div class="section-inner">
+    <span class="section-tag">Agenda 2026</span>
+    <h2 class="section-title">La programmation de l'été</h2>
+    <p class="section-lead">De mai à septembre, chaque mois apporte son lot de surprises.</p>
+    <div class="prog-next reveal">
+      <span class="prog-next-icon" id="s-next-emoji">🎤</span>
+      <div>
+        <div class="prog-next-label">🔥 Prochain événement</div>
+        <div class="prog-next-title" id="s-next-nom">Concert KARINEK</div>
+        <div class="prog-next-date" id="s-next-desc">Vendredi 30 mai · 20h–22h · Reprises de chansons françaises sous les guirlandes</div>
+      </div>
+    </div>
+    <div class="prog-tabs">
+      <button class="prog-tab active" onclick="showMonth('mai',this)">Mai</button>
+      <button class="prog-tab" onclick="showMonth('juin',this)">Juin</button>
+      <button class="prog-tab" onclick="showMonth('juillet',this)">Juillet</button>
+      <button class="prog-tab" onclick="showMonth('aout',this)">Août</button>
+      <button class="prog-tab" onclick="showMonth('septembre',this)">Septembre</button>
+    </div>
+    <div class="prog-month active" id="prog-mai"><div class="prog-events">
+      <div class="prog-event"><div><div class="prog-event-day">Ven</div><div class="prog-event-num">1</div></div><div><div class="prog-event-name">🎉 Ouverture de la saison</div><div class="prog-event-desc">Le rendez-vous du printemps a sonné ! Joignez-vous à nous pour l'ouverture des caravanes !</div></div><span class="prog-event-time">dès 16h</span></div>
+      <div class="prog-event"><div><div class="prog-event-day">Sam–Dim</div><div class="prog-event-num">2&3</div></div><div><div class="prog-event-name">🎡 Guinguette XXL</div><div class="prog-event-desc">Sam : Châteaux gonflables, jeux, blind test, DJ, Food truck · Dim : Barbecue et jeux</div></div><span class="prog-event-time">dès 14h</span></div>
+      <div class="prog-event highlight"><div><div class="prog-event-day">Ven</div><div class="prog-event-num">29</div></div><div><div class="prog-event-name">🎤 Karaoké</div><div class="prog-event-desc">Chantez jusqu'au bout de la nuit !</div></div><span class="prog-event-time">dès 20h30</span></div>
+      <div class="prog-event highlight"><div><div class="prog-event-day">Ven</div><div class="prog-event-num">30</div></div><div><div class="prog-event-name">🎵 Concert KARINEK</div><div class="prog-event-desc">Venez danser sur les reprises de chansons françaises de Karine K sous les guirlandes.</div></div><span class="prog-event-time">20h–22h</span></div>
+    </div></div>
+    <div class="prog-month" id="prog-juin"><div class="prog-events">
+      <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">6</div></div><div><div class="prog-event-name">😂 Stand Up Comedy</div><div class="prog-event-desc">Soirée spéciale rire au Château de la Touche avec deux représentations d'artistes comiques.</div></div><span class="prog-event-time">dès 19h</span></div>
+      <div class="prog-event"><div><div class="prog-event-day">Dim</div><div class="prog-event-num">7</div></div><div><div class="prog-event-name">🔥 Barbecue plancha</div><div class="prog-event-desc">Premier dimanche du mois ! Saucisses et merguez. Sur réservation.</div></div><span class="prog-event-time">dès 12h</span></div>
+      <div class="prog-event highlight"><div><div class="prog-event-day">Ven</div><div class="prog-event-num">12</div></div><div><div class="prog-event-name">🕺 Just Dance</div><div class="prog-event-desc">Venez danser devant l'écran géant au rythme du jeu Just Dance sur Nintendo Switch.</div></div><span class="prog-event-time">dès 20h30</span></div>
+    </div></div>
+    <div class="prog-month" id="prog-juillet"><div class="prog-events">
+      <div class="prog-event"><div><div class="prog-event-day">Dim</div><div class="prog-event-num">5</div></div><div><div class="prog-event-name">🔥 Barbecue plancha</div><div class="prog-event-desc">Premier dimanche du mois ! Sur réservation.</div></div><span class="prog-event-time">dès 12h</span></div>
+      <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">25</div></div><div><div class="prog-event-name">🎵 Concert Cumbuca</div><div class="prog-event-desc">Venez danser sous les guirlandes au rythme des chansons du duo brésilien Bia Letica et Léo Corréa.</div></div><span class="prog-event-time">20h–22h</span></div>
+    </div></div>
+    <div class="prog-month" id="prog-aout"><div class="prog-events">
+      <div class="prog-event"><div><div class="prog-event-day">Dim</div><div class="prog-event-num">2</div></div><div><div class="prog-event-name">🔥 Barbecue plancha</div><div class="prog-event-desc">Premier dimanche du mois ! Sur réservation.</div></div><span class="prog-event-time">dès 12h</span></div>
+      <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">8</div></div><div><div class="prog-event-name">🎵 Concert AIKU</div><div class="prog-event-desc">Venez danser au rythme du beatbox et de l'accordéon. Artistes : Epok & Balaz.</div></div><span class="prog-event-time">20h30–22h</span></div>
+    </div></div>
+    <div class="prog-month" id="prog-septembre"><div class="prog-events">
+      <div class="prog-event"><div><div class="prog-event-day">Sam–Dim</div><div class="prog-event-num">19&20</div></div><div><div class="prog-event-name">🏰 Journées du Patrimoine</div><div class="prog-event-desc">Le Château ouvre ses portes — la Guinguette vous accueille pour cette occasion.</div></div><span class="prog-event-time">dès 14h</span></div>
+      <div class="prog-event highlight"><div><div class="prog-event-day">Sam</div><div class="prog-event-num">26</div></div><div><div class="prog-event-name">🎉 Closing de la saison</div><div class="prog-event-desc">Venez célébrer une dernière fois la Guinguette : DJ, planches et cocktails pour une soirée mémorable.</div></div><span class="prog-event-time">dès 16h</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="section-inner">
+    <span class="section-tag">À la carte</span>
+    <h2 class="section-title">Ce qu'on mange & ce qu'on boit</h2>
+    <p class="section-lead">Service au comptoir · Produits locaux · Nos producteurs sur l'ardoise.</p>
+    <div class="menu-cols">
+      <div class="reveal">
+        <div class="menu-col-title">🍽️ À manger</div>
+        <div class="menu-section"><span class="menu-section-label">Nos planches</span>
+          <div class="menu-item"><div><div class="menu-item-name">Fromages Bio</div><div class="menu-item-sub">4 variétés, crudités, panière de pain</div></div><div class="menu-item-price">10€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Charcuteries</div><div class="menu-item-sub">4 variétés, paté du Chef, crudités, panière de pain</div></div><div class="menu-item-price">15€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mixte</div><div class="menu-item-sub">Le meilleur des deux mondes</div></div><div class="menu-item-price">22€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">À tartiner</span>
+          <div class="menu-item"><div><div class="menu-item-name">Tapenade fait maison</div><div class="menu-item-sub">Olives vertes, noires ou tomates séchées</div></div><div class="menu-item-price">3,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Houmous fait maison</div></div><div class="menu-item-price">3,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Chips</div></div><div class="menu-item-price">1,5€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Le chaud</span>
+          <div class="menu-item"><div><div class="menu-item-name">Monsieur Grilled Cheese</div><div class="menu-item-sub">Pain de campagne, charcuterie du jour, fromage BIO, salade</div></div><div class="menu-item-price">9€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Végé Grilled Cheese</div><div class="menu-item-sub">Pain de campagne, tapenade, tomates séchées, fromage BIO, salade</div></div><div class="menu-item-price">8€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Camembert Rôti</div><div class="menu-item-sub">+ pommes de terre (+2€)</div></div><div class="menu-item-price">9€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Sucrés</span>
+          <div class="menu-item"><div><div class="menu-item-name">Cookie fait maison</div></div><div class="menu-item-price">2€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Glace à l'eau</div></div><div class="menu-item-price">1,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cornetto</div><div class="menu-item-sub">Vanille ou chocolat</div></div><div class="menu-item-price">2,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Magnum</div><div class="menu-item-sub">Amande, chocolat blanc, classique</div></div><div class="menu-item-price">2,5€</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="menu-col-title boissons">🍺 À boire</div>
+        <div class="menu-section"><span class="menu-section-label">Bières pression</span>
+          <div class="menu-item"><div><div class="menu-item-name">Blonde 4,5°</div><div class="menu-item-sub">Demi / Pinte / Pichet</div></div><div class="menu-item-price">3€ / 5,5€ / 16€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Blanche 4,5°</div><div class="menu-item-sub">Demi / Pinte / Pichet</div></div><div class="menu-item-price">3,5€ / 6,5€ / 19€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bière en bouteille 33cl</div></div><div class="menu-item-price">5,5€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Vins</span>
+          <div class="menu-item"><div><div class="menu-item-name">Muscadet – Malidain Bio</div></div><div class="menu-item-price">4€ / 19€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Chardonnay – Malidain Bio</div></div><div class="menu-item-price">4€ / 19€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Syrah – Domaine Flores</div></div><div class="menu-item-price">4€ / 20€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Merlot – La Garnaudière</div></div><div class="menu-item-price">3€ / 15€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cuvée Prestige Rosé</div></div><div class="menu-item-price">3€ / 15€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Cocktails</span>
+          <div class="menu-item"><div><div class="menu-item-name">Aperol Spritz</div></div><div class="menu-item-price">7,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Hugo Spritz</div></div><div class="menu-item-price">8,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Limoncello / Martini Spritz</div></div><div class="menu-item-price">8,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cocktail du Moment</div></div><div class="menu-item-price">7€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bleue ✨ / Exotic ✨</div><div class="menu-item-sub">À base de vin blanc</div></div><div class="menu-item-price">5€</div></div>
+        </div>
+        <div class="menu-section"><span class="menu-section-label">Softs</span>
+          <div class="menu-item"><div><div class="menu-item-name">Canette 33cl</div></div><div class="menu-item-price">2,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sirop + eau</div></div><div class="menu-item-price">1,5€</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Jus / Perrier</div></div><div class="menu-item-price">3€</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="galerie">
+  <div class="galerie-strip">
+    <div class="galerie-item"><img src="PHOTO-2026-05-04-22-51-53.jpg" alt="" class="galerie-img"></div>
+    <div class="galerie-item"><img src="photo guinguette 1.jpg" alt="" class="galerie-img"></div>
+    <div class="galerie-item"><img src="PHOTO-2026-05-04-22-51-53 2.jpg" alt="" class="galerie-img"></div>
+    <div class="galerie-item"><img src="photo guinguette2.jpg" alt="" class="galerie-img"></div>
+    <div class="galerie-item"><img src="Design sans titre (4).png" alt="" class="galerie-img" style="object-fit:contain;background:#f5f0e8;"></div>
+    <div class="galerie-item"><img src="photo christelle et hugo fondateurs.jpg" alt="" class="galerie-img"></div>
+  </div>
+</div>
+
+<section id="lieu">
+  <div class="section-inner">
+    <span class="section-tag">Nous trouver</span>
+    <h2 class="section-title">On vous attend au Château</h2>
+    <div class="lieu-layout reveal">
+      <div class="lieu-map">
+        <iframe id="s-maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2706.!2d-1.655!3d46.93!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48032b7e7f!2sCh%C3%A2teau+de+la+Touche%2C+La+Limouzi%C3%A8re%2C+44310!5e0!3m2!1sfr!2sfr!4v1" allowfullscreen="" loading="lazy" title="Carte"></iframe>
+      </div>
+      <div class="lieu-infos">
+        <div class="lieu-info-block"><div class="lieu-info-icon">📍</div><div><div class="lieu-info-label">Adresse</div><div class="lieu-info-val" id="s-adresse"><strong>Château de la Touche</strong><br>La Limouzinière 44310<br>Loire-Atlantique</div></div></div>
+        <div class="lieu-info-block"><div class="lieu-info-icon">🕐</div><div><div class="lieu-info-label">Horaires</div><div class="lieu-info-val" id="s-horaires"><strong>Mercredi au Samedi</strong> — 16h à minuit<br><strong>Dimanche</strong> — 16h à 22h<br><em style="font-size:0.82rem;color:#999;">Saison mai à septembre</em></div></div></div>
+        <div class="lieu-info-block"><div class="lieu-info-icon">🚗</div><div><div class="lieu-info-label">Parking</div><div class="lieu-info-val">Gratuit · Sans réservation · Accessible en voiture</div></div></div>
+        <div class="lieu-info-block"><div class="lieu-info-icon">👨‍👩‍👧</div><div><div class="lieu-info-label">Public</div><div class="lieu-info-val">Familles, amis, enfants bienvenus · Coin jeux sur place</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="social" style="background:var(--pastel-olive);padding:70px 20px;text-align:center;">
+  <div class="section-inner">
+    <span class="section-tag">Restez connectés</span>
+    <h2 class="section-title">Ne ratez plus aucun événement</h2>
+    <p style="color:#555;max-width:500px;margin:12px auto 0;">La programmation, les coulisses, les photos de soirées… tout se passe sur nos réseaux !</p>
+    <div class="social-btns">
+      <a class="social-btn fb" id="s-link-fb" href="https://www.facebook.com/p/Chez-Marie-Rose-Guinguette-61573210016946/" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a class="social-btn ig" id="s-link-ig" href="https://www.instagram.com/chezmarierose_guinguette/" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img class="footer-logo" src="CMRG-logo-complet-bleu-inverse.png" alt="Chez Marie-Rose">
+  <p id="s-footer"><strong style="color:white;">Chez Marie-Rose — Guinguette</strong><br>Château de la Touche · La Limouzinière 44310 · Loire-Atlantique</p>
+  <p style="margin-top:8px;"><a href="https://www.instagram.com/chezmarierose_guinguette/" id="s-footer-ig">Instagram</a> · <a href="https://www.facebook.com/p/Chez-Marie-Rose-Guinguette-61573210016946/" id="s-footer-fb">Facebook</a></p>
+  <p style="margin-top:16px;font-size:0.75rem;opacity:0.4;">© 2026 Chez Marie-Rose Guinguette</p>
+</footer>
+
+<script>
+// ═══ PANNEAU ═══
+function togglePanel() {
+  document.getElementById('edit-panel').classList.toggle('open');
+}
+function showTab(id) {
+  document.querySelectorAll('.panel-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.panel-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// COULEURS temps réel
+function applyColor(varName, val) {
+  document.documentElement.style.setProperty(varName, val);
+}
+
+// HERO
+function applyHero() {
+  document.getElementById('s-eyebrow').textContent = document.getElementById('e-eyebrow').value;
+  document.getElementById('s-titre').textContent   = document.getElementById('e-titre').value;
+  document.getElementById('s-script').textContent  = document.getElementById('e-script').value;
+  document.getElementById('s-tagline').textContent = document.getElementById('e-tagline').value;
+  document.getElementById('s-btn').textContent     = document.getElementById('e-btn').value;
+  const badges = document.getElementById('e-badges').value.split(',').map(b => b.trim());
+  document.getElementById('s-badges').innerHTML = badges.map(b => `<span class="badge">${b}</span>`).join('');
+  showToast();
+}
+
+// GÉNÉRAL
+function applyGeneral() {
+  const adresse = document.getElementById('e-adresse').value;
+  const dept    = document.getElementById('e-dept').value;
+  const horaires = document.getElementById('e-horaires').value;
+  const saison  = document.getElementById('e-saison').value;
+  const fb      = document.getElementById('e-facebook').value;
+  const ig      = document.getElementById('e-instagram').value;
+
+  document.getElementById('s-adresse').innerHTML = `<strong>${adresse.split(',')[0]}</strong><br>${adresse.split(',').slice(1).join(',')}<br>${dept}`;
+  document.getElementById('s-horaires').innerHTML = horaires + `<br><em style="font-size:0.82rem;color:#999;">${saison}</em>`;
+  document.getElementById('s-footer').innerHTML = `<strong style="color:white;">Chez Marie-Rose — Guinguette</strong><br>${adresse}<br>${dept}`;
+  document.getElementById('s-link-fb').href = fb;
+  document.getElementById('s-link-ig').href = ig;
+  document.getElementById('s-footer-fb').href = fb;
+  document.getElementById('s-footer-ig').href = ig;
+  document.querySelector('.nav-cta').href = ig;
+  showToast();
+}
+
+// HISTOIRE
+function applyHistoire() {
+  document.getElementById('s-hist-badge').textContent = document.getElementById('e-hist-badge').value;
+  document.getElementById('s-hist-titre').textContent = document.getElementById('e-hist-titre').value;
+  document.getElementById('s-hist-p1').textContent    = document.getElementById('e-hist-p1').value;
+  document.getElementById('s-hist-p2').textContent    = document.getElementById('e-hist-p2').value;
+  document.getElementById('s-hist-p3').textContent    = document.getElementById('e-hist-p3').value;
+  document.getElementById('s-hist-sign').textContent  = document.getElementById('e-hist-sign').value;
+  showToast();
+}
+
+// PROCHAIN
+function applyProchain() {
+  document.getElementById('s-next-emoji').textContent = document.getElementById('e-next-emoji').value;
+  document.getElementById('s-next-nom').textContent   = document.getElementById('e-next-nom').value;
+  document.getElementById('s-next-desc').textContent  = document.getElementById('e-next-desc').value;
+  showToast();
+}
+
+// AVIS
+let avisData = [
+  { texte: "Lillois de passage, on est tombés par hasard sur cette guinguette et c'est un vrai coup de cœur ! Un petit havre de convivialité.", auteur: "Visiteur lillois" },
+  { texte: "Une superbe soirée entre copains, puis en famille ! On y retourne forcément chez Marie-Rose. Les planches sont généreuses.", auteur: "Client fidèle" },
+  { texte: "Un super endroit familial. La planche mixte est excellente. Il y a même un coin pour les enfants. Je recommande +++", auteur: "Un père de famille" },
+  { texte: "De passage et superbe expérience ! Accueil, service et produits de qualité. Jeux pour les enfants dans un cadre agréable.", auteur: "De passage en Loire-Atlantique" },
+];
+function renderAvisEditor() {
+  document.getElementById('avis-editor').innerHTML = avisData.map((a, i) => `
+    <div style="background:#f9f9f9;border-radius:12px;padding:14px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:0.75rem;font-weight:700;color:#00728B;">Avis ${i+1}</span>
+        <button onclick="removeAvis(${i})" style="background:none;border:none;color:#ccc;cursor:pointer;font-size:1.1rem;">×</button>
+      </div>
+      <textarea class="field-textarea" id="av-texte-${i}" style="min-height:60px;font-size:0.82rem;">${a.texte}</textarea>
+      <input class="field-input" id="av-auteur-${i}" value="${a.auteur}" placeholder="Auteur" style="margin-top:6px;font-size:0.82rem;">
+    </div>`).join('');
+}
+function addAvis() {
+  avisData.push({ texte: "Nouveau témoignage...", auteur: "Prénom Nom" });
+  renderAvisEditor();
+}
+function removeAvis(i) {
+  avisData.splice(i, 1);
+  renderAvisEditor();
+}
+function applyAvis() {
+  avisData = avisData.map((_, i) => ({
+    texte: document.getElementById(`av-texte-${i}`).value,
+    auteur: document.getElementById(`av-auteur-${i}`).value,
+  }));
+  document.getElementById('s-avis-grid').innerHTML = avisData.map(a => `
+    <div class="avis-card">
+      <div class="avis-quote-mark">"</div>
+      <div class="avis-stars">★★★★★</div>
+      <p class="avis-text">${a.texte}</p>
+      <div class="avis-author">${a.auteur}</div>
+    </div>`).join('');
+  showToast();
+}
+renderAvisEditor();
+
+// ONGLETS PROG
+function showMonth(month, btn) {
+  document.querySelectorAll('.prog-month').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.prog-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('prog-' + month).classList.add('active');
+  btn.classList.add('active');
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 100);
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// NAV scroll
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.background =
+    window.scrollY > 80 ? 'rgba(0,50,60,0.98)' : 'rgba(0,114,139,0.95)';
+});
+</script>
+</body>
+</html>
